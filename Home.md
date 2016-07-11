@@ -4,6 +4,9 @@ This repository is a lattice Boltzmann-based computational fluid dynamics solver
 
 The basic code is written for execution in a distributed parallel server environment.  Acceleration is available for this code from OpenACC directives.  The basic functionality has been tested for the Cray (cce 8.2.6 and newer) and PGI (15.10.0 and newer) compilers. 
 
+Input files and data processing is accomplished with Python scripts. (requires: numpy and scipy)
+Output binary data files are converted to legacy vtk file formats using Pythons scripts (requires: numpy)  A postprocessing script is also available that uses mpi4py to convert the files in parallel.
+
 The following is a list of some of the most important code limitations:
 1. D3Q15 lattice structure with LBGK bulk dynamics and crude turbulence model
 2. Uniform regular lattice only; no local refinement available
